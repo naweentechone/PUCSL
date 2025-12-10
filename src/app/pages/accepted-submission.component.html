@@ -194,11 +194,11 @@
       <div class="flex flex-col gap-3 sm:gap-4 md:gap-[22px]">
         <div
           *ngFor="let submission of acceptedSubmissions"
-          class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 lg:gap-5 p-4 sm:p-6 md:p-5 rounded-lg border-l-4 border-teal-500 bg-white hover:bg-gray-50 transition-colors"
+          class="flex items-center justify-between gap-4 p-5 rounded-lg border-l-4 border-teal-500 bg-white hover:bg-gray-50 transition-colors"
         >
           <!-- Left Section - Title and SubID -->
-          <div class="flex flex-col gap-2 flex-shrink-0">
-            <h3 class="text-gray-800 text-base sm:text-lg font-medium font-Poppins capitalize">
+          <div class="flex flex-col gap-2 flex-shrink-0 min-w-fit">
+            <h3 class="text-gray-800 text-base font-medium font-Poppins capitalize">
               {{ submission.id }} ({{ submission.title }})
             </h3>
             <p class="text-gray-600 text-sm font-normal font-Poppins capitalize">
@@ -207,24 +207,24 @@
           </div>
 
           <!-- Middle Section - Tags -->
-          <div class="flex items-center gap-3 flex-wrap lg:flex-nowrap">
+          <div class="flex items-center gap-3 flex-shrink-0">
             <span
               *ngFor="let tag of submission.tags"
-              class="inline-flex items-center justify-center px-3 py-1.5 rounded border border-current"
+              class="inline-flex items-center justify-center px-2.5 py-1 rounded border border-current"
               [style.color]="tag.color"
               [style.borderColor]="tag.color"
               [style.backgroundColor]="tag.color + '0f'"
             >
-              <span class="text-xs sm:text-sm font-normal font-Poppins capitalize">
+              <span class="text-xs font-normal font-Poppins capitalize">
                 {{ tag.label }}
               </span>
             </span>
           </div>
 
           <!-- Right Section - Dates and Actions -->
-          <div class="flex flex-col lg:flex-row lg:items-center lg:gap-8 gap-4 w-full lg:w-auto">
+          <div class="flex items-center gap-6 flex-shrink-0">
             <!-- Dates -->
-            <div class="flex flex-col gap-1.5 text-xs sm:text-sm flex-shrink-0">
+            <div class="flex flex-col gap-1 text-sm flex-shrink-0 whitespace-nowrap">
               <p class="text-gray-900 font-normal font-Poppins capitalize">
                 Submitted: {{ submission.submittedDate }}
               </p>
@@ -234,16 +234,16 @@
             </div>
 
             <!-- Action Buttons -->
-            <div class="flex items-center gap-2 sm:gap-3 lg:gap-2 flex-wrap lg:flex-nowrap lg:flex-shrink-0">
+            <div class="flex items-center gap-2 flex-shrink-0">
               <button
                 (click)="onView(submission)"
-                class="flex items-center justify-center gap-2 px-3 sm:px-4 py-2 h-9 sm:h-10 rounded-lg bg-white border border-gray-200 hover:bg-gray-50 hover:border-gray-300 transition-colors text-xs sm:text-sm flex-1 sm:flex-none whitespace-nowrap"
+                class="flex items-center justify-center gap-2 px-3 py-2 h-9 rounded-lg bg-white border border-gray-200 hover:bg-gray-50 hover:border-gray-300 transition-colors text-sm whitespace-nowrap"
               >
                 <span class="text-gray-900 font-normal font-Poppins capitalize">
                   View
                 </span>
                 <svg
-                  class="w-5 h-5 flex-shrink-0"
+                  class="w-4.5 h-4.5 flex-shrink-0"
                   viewBox="0 0 19 19"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
@@ -267,13 +267,13 @@
 
               <button
                 (click)="onHistory(submission)"
-                class="flex items-center justify-center gap-2 px-3 sm:px-4 py-2 h-9 sm:h-10 rounded-lg bg-white border border-gray-200 hover:bg-gray-50 hover:border-gray-300 transition-colors text-xs sm:text-sm flex-1 sm:flex-none whitespace-nowrap"
+                class="flex items-center justify-center gap-2 px-3 py-2 h-9 rounded-lg bg-white border border-gray-200 hover:bg-gray-50 hover:border-gray-300 transition-colors text-sm whitespace-nowrap"
               >
                 <span class="text-gray-900 font-normal font-Poppins capitalize">
                   History
                 </span>
                 <svg
-                  class="w-5 h-5 flex-shrink-0"
+                  class="w-4.5 h-4.5 flex-shrink-0"
                   viewBox="0 0 19 19"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
@@ -297,13 +297,13 @@
 
               <button
                 (click)="onDownload(submission)"
-                class="flex items-center justify-center gap-2 px-3 sm:px-4 py-2 h-9 sm:h-10 rounded-lg bg-white border border-gray-200 hover:bg-gray-50 hover:border-gray-300 transition-colors text-xs sm:text-sm flex-1 sm:flex-none whitespace-nowrap"
+                class="flex items-center justify-center gap-2 px-3 py-2 h-9 rounded-lg bg-white border border-gray-200 hover:bg-gray-50 hover:border-gray-300 transition-colors text-sm whitespace-nowrap"
               >
                 <span class="text-gray-900 font-normal font-Poppins capitalize">
                   Download
                 </span>
                 <svg
-                  class="w-5 h-5 flex-shrink-0"
+                  class="w-4.5 h-4.5 flex-shrink-0"
                   viewBox="0 0 19 19"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
