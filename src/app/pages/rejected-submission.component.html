@@ -142,13 +142,13 @@
 
     <!-- Filter Bar -->
     <div
-      class="bg-white shadow-custom rounded-lg mx-3 sm:mx-4 md:mx-5 mt-5 px-3 sm:px-4 md:px-6 py-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4"
+      class="bg-white shadow-custom rounded-lg mx-5 mt-5 px-4 py-4 flex items-center justify-between"
     >
       <button
-        class="flex items-center gap-2 bg-[#F0F0F0] rounded px-2.5 py-1.5 justify-center sm:justify-start"
+        class="flex items-center gap-2 bg-[#F0F0F0] rounded px-2.5 py-1.5 h-[39px]"
       >
         <span
-          class="text-[#434343] text-xs sm:text-base font-medium font-['Poppins'] capitalize"
+          class="text-[#434343] text-base font-medium font-['Poppins'] capitalize"
           >Filters</span
         >
         <svg
@@ -165,10 +165,10 @@
       </button>
 
       <button
-        class="flex items-center gap-2 bg-[#F0F0F0] rounded px-2.5 py-1.5 justify-center sm:justify-start"
+        class="flex items-center gap-2 bg-[#F0F0F0] rounded px-2.5 py-1.5 h-[39px]"
       >
         <span
-          class="text-[#434343] text-xs sm:text-base font-medium font-['Poppins'] capitalize"
+          class="text-[#434343] text-base font-medium font-['Poppins'] capitalize"
           >Sort by</span
         >
         <svg
@@ -187,222 +187,231 @@
   </div>
 
   <!-- Main Content -->
-  <main
-    class="flex-1 overflow-y-auto ml-0 md:ml-[92px] mr-3 sm:mr-4 md:mr-5 mt-4 sm:mt-6 md:mt-12 mb-20 md:mb-8 pb-8"
-  >
-    <div class="bg-white rounded-lg shadow-custom p-3 sm:p-4 md:p-8">
-      <div class="flex flex-col gap-3 sm:gap-4 md:gap-[22px]">
+  <main class="flex-1 overflow-y-auto ml-[92px] mr-5 mt-12 mb-8 pb-8">
+    <div class="bg-white rounded-lg shadow-custom p-8">
+      <div class="flex flex-col gap-[22px]">
         <div
           *ngFor="let submission of rejectedSubmissions"
-          class="flex items-center justify-between gap-4 p-5 rounded-lg border-l-4 border-teal-500 bg-white hover:bg-gray-50 transition-colors"
+          class="flex items-center justify-between p-3 rounded-lg border-l-4 border-[#12CEB0] bg-[#F2F4F7]"
         >
-          <!-- Left Section - Title and SubID -->
-          <div class="flex flex-col gap-2 flex-shrink-0 min-w-fit">
+          <!-- Left Side - Info -->
+          <div class="flex flex-col gap-2">
             <h3
-              class="text-gray-800 text-base font-medium font-Poppins capitalize"
+              class="text-[#232323] text-base font-medium font-['Poppins'] capitalize"
             >
               {{ submission.id }} ({{ submission.title }})
             </h3>
             <p
-              class="text-gray-600 text-sm font-normal font-Poppins capitalize"
+              class="text-[#6C6C6C] text-sm font-normal font-['Poppins'] capitalize"
             >
               {{ submission.subId }}
             </p>
           </div>
 
-          <!-- Middle Section - Tags -->
-          <div class="flex items-center gap-3 flex-shrink-0">
+          <!-- Tags -->
+          <div class="flex items-center gap-3">
             <span
               *ngFor="let tag of submission.tags"
-              class="inline-flex items-center justify-center px-2.5 py-1 rounded border border-current"
-              [style.color]="tag.color"
+              class="flex items-center justify-center px-2.5 py-1 rounded border-[0.25px]"
               [style.borderColor]="tag.color"
-              [style.backgroundColor]="tag.color + '0f'"
+              [style.background]="
+                'linear-gradient(0deg, ' +
+                tag.color +
+                '1A 0%, ' +
+                tag.color +
+                '1A 100%), #FFF'
+              "
             >
-              <span class="text-xs font-normal font-Poppins capitalize">
+              <span
+                class="text-[10px] font-normal font-['Poppins'] capitalize"
+                [style.color]="tag.color"
+              >
                 {{ tag.label }}
               </span>
             </span>
           </div>
 
-          <!-- Right Section - Dates and Actions -->
-          <div class="flex items-center gap-6 flex-shrink-0">
-            <!-- Dates -->
-            <div
-              class="flex flex-col gap-1 text-sm flex-shrink-0 whitespace-nowrap"
+          <!-- Dates -->
+          <div class="flex flex-col gap-1 w-[234px]">
+            <p
+              class="text-[#212121] text-sm font-normal font-['Poppins'] capitalize"
             >
-              <p class="text-gray-900 font-normal font-Poppins capitalize">
-                Submitted: {{ submission.submittedDate }}
-              </p>
-              <p class="text-red-600 font-normal font-Poppins capitalize">
-                Rejected: {{ submission.rejectedDate }}
-              </p>
-            </div>
+              Submitted: {{ submission.submittedDate }}
+            </p>
+            <p
+              class="text-[#DE1212] text-sm font-normal font-['Poppins'] capitalize"
+            >
+              Rejected : {{ submission.rejectedDate }}
+            </p>
+          </div>
 
-            <!-- Action Buttons -->
-            <div class="flex items-center gap-2 flex-shrink-0">
-              <button
-                (click)="onView(submission)"
-                class="flex items-center justify-center gap-2 px-3 py-2 h-9 rounded-lg bg-white border border-gray-200 hover:bg-gray-50 hover:border-gray-300 transition-colors text-sm whitespace-nowrap"
+          <!-- Action Buttons -->
+          <div class="flex items-center gap-3">
+            <button
+              (click)="onView(submission)"
+              class="flex items-center justify-center gap-2 w-[144px] h-[33px] px-2.5 py-1.5 rounded-lg bg-white hover:bg-gray-50 transition-colors"
+            >
+              <span
+                class="text-[#080114] text-sm font-normal font-['Poppins'] capitalize"
               >
-                <span class="text-gray-900 font-normal font-Poppins capitalize">
-                  View
-                </span>
-                <svg
-                  class="w-4 h-4 flex-shrink-0"
-                  style="width: 16px; height: 16px"
-                  viewBox="0 0 19 19"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M1.1875 9.5C1.1875 9.5 4.75 3.16667 9.5 3.16667C14.25 3.16667 17.8125 9.5 17.8125 9.5C17.8125 9.5 14.25 15.8333 9.5 15.8333C4.75 15.8333 1.1875 9.5 1.1875 9.5Z"
-                    stroke="#080114"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M9.5 11.875C10.8117 11.875 11.875 10.8117 11.875 9.5C11.875 8.18832 10.8117 7.125 9.5 7.125C8.18832 7.125 7.125 8.18832 7.125 9.5C7.125 10.8117 8.18832 11.875 9.5 11.875Z"
-                    stroke="#080114"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </button>
+                View
+              </span>
+              <svg
+                class="w-[19px] h-[19px]"
+                viewBox="0 0 19 19"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M1.1875 9.5C1.1875 9.5 4.75 3.16667 9.5 3.16667C14.25 3.16667 17.8125 9.5 17.8125 9.5C17.8125 9.5 14.25 15.8333 9.5 15.8333C4.75 15.8333 1.1875 9.5 1.1875 9.5Z"
+                  stroke="#080114"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M9.5 11.875C10.8117 11.875 11.875 10.8117 11.875 9.5C11.875 8.18832 10.8117 7.125 9.5 7.125C8.18832 7.125 7.125 8.18832 7.125 9.5C7.125 10.8117 8.18832 11.875 9.5 11.875Z"
+                  stroke="#080114"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
 
-              <button
-                (click)="onHistory(submission)"
-                class="flex items-center justify-center gap-2 px-3 py-2 h-9 rounded-lg bg-white border border-gray-200 hover:bg-gray-50 hover:border-gray-300 transition-colors text-sm whitespace-nowrap"
+            <button
+              (click)="onHistory(submission)"
+              class="flex items-center justify-center gap-2 w-[144px] h-[33px] px-2.5 py-1.5 rounded-lg bg-white hover:bg-gray-50 transition-colors"
+            >
+              <span
+                class="text-[#080114] text-sm font-normal font-['Poppins'] capitalize"
               >
-                <span class="text-gray-900 font-normal font-Poppins capitalize">
-                  History
-                </span>
-                <svg
-                  class="w-4 h-4 flex-shrink-0"
-                  style="width: 16px; height: 16px"
-                  viewBox="0 0 19 19"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M9.5 17.4167C13.8722 17.4167 17.4167 13.8722 17.4167 9.5C17.4167 5.12776 13.8722 1.58333 9.5 1.58333C5.12776 1.58333 1.58333 5.12776 1.58333 9.5C1.58333 13.8722 5.12776 17.4167 9.5 17.4167Z"
-                    stroke="#080114"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M9.5 4.75V9.5L12.6667 11.0833"
-                    stroke="#080114"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </button>
+                History
+              </span>
+              <svg
+                class="w-[19px] h-[19px]"
+                viewBox="0 0 19 19"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M9.5 17.4167C13.8722 17.4167 17.4167 13.8722 17.4167 9.5C17.4167 5.12776 13.8722 1.58333 9.5 1.58333C5.12776 1.58333 1.58333 5.12776 1.58333 9.5C1.58333 13.8722 5.12776 17.4167 9.5 17.4167Z"
+                  stroke="#080114"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M9.5 4.75V9.5L12.6667 11.0833"
+                  stroke="#080114"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
 
-              <button
-                (click)="onDownload(submission)"
-                class="flex items-center justify-center gap-2 px-3 py-2 h-9 rounded-lg bg-white border border-gray-200 hover:bg-gray-50 hover:border-gray-300 transition-colors text-sm whitespace-nowrap"
+            <button
+              (click)="onDownload(submission)"
+              class="flex items-center justify-center gap-2 w-[144px] h-[33px] px-2.5 py-1.5 rounded-lg bg-white hover:bg-gray-50 transition-colors"
+            >
+              <span
+                class="text-[#080114] text-sm font-normal font-['Poppins'] capitalize"
               >
-                <span class="text-gray-900 font-normal font-Poppins capitalize">
-                  Download
-                </span>
-                <svg
-                  class="w-4 h-4 flex-shrink-0"
-                  style="width: 16px; height: 16px"
-                  viewBox="0 0 19 19"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M16.625 11.875V15.0417C16.625 15.4637 16.4574 15.8684 16.1589 16.1668C15.8605 16.4653 15.4558 16.6329 15.0337 16.6329H3.96667C3.54464 16.6329 3.13993 16.4653 2.84143 16.1668C2.54293 15.8684 2.375 15.4637 2.375 15.0417V11.875"
-                    stroke="#080114"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M5.54167 7.91667L9.5 11.875L13.4583 7.91667"
-                    stroke="#080114"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M9.5 11.875V2.375"
-                    stroke="#080114"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </button>
+                Download
+              </span>
+              <svg
+                class="w-[19px] h-[19px]"
+                viewBox="0 0 19 19"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M16.625 11.875V15.0417C16.625 15.4637 16.4574 15.8684 16.1589 16.1668C15.8605 16.4653 15.4558 16.6329 15.0337 16.6329H3.96667C3.54464 16.6329 3.13993 16.4653 2.84143 16.1668C2.54293 15.8684 2.375 15.4637 2.375 15.0417V11.875"
+                  stroke="#080114"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M5.54167 7.91667L9.5 11.875L13.4583 7.91667"
+                  stroke="#080114"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M9.5 11.875V2.375"
+                  stroke="#080114"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
 
-              <button
-                (click)="openManualModal(submission)"
-                class="flex items-center justify-center gap-2 px-3 py-2 h-9 rounded-lg bg-white border border-gray-200 hover:bg-gray-50 hover:border-gray-300 transition-colors text-sm whitespace-nowrap"
+            <button
+              (click)="openManualModal(submission)"
+              class="flex items-center justify-center gap-2 w-[144px] h-[33px] px-2.5 py-1.5 rounded-lg bg-white hover:bg-gray-50 transition-colors"
+            >
+              <span
+                class="text-[#080114] text-sm font-normal font-['Poppins'] capitalize"
+                >Manual</span
               >
-                <span class="text-gray-900 font-normal font-Poppins capitalize">
-                  Manual
-                </span>
-                <svg
-                  class="w-4 h-4 flex-shrink-0"
-                  style="width: 16px; height: 16px"
-                  viewBox="0 0 19 19"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M11.875 2.375H4.75C4.28587 2.375 3.84075 2.55937 3.51256 2.88756C3.18437 3.21575 3 3.66087 3 4.125V14.875C3 15.3391 3.18437 15.7842 3.51256 16.1124C3.84075 16.4406 4.28587 16.625 4.75 16.625H14.25C14.7141 16.625 15.1592 16.4406 15.4874 16.1124C15.8156 15.7842 16 15.3391 16 14.875V7.75L11.875 2.375Z"
-                    stroke="#080114"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M11.875 2.375V7.75H16"
-                    stroke="#080114"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </button>
+              <svg
+                class="w-[19px] h-[19px]"
+                viewBox="0 0 19 19"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M11.875 2.375H4.75C4.28587 2.375 3.84075 2.55937 3.51256 2.88756C3.18437 3.21575 3 3.66087 3 4.125V14.875C3 15.3391 3.18437 15.7842 3.51256 16.1124C3.84075 16.4406 4.28587 16.625 4.75 16.625H14.25C14.7141 16.625 15.1592 16.4406 15.4874 16.1124C15.8156 15.7842 16 15.3391 16 14.875V7.75L11.875 2.375Z"
+                  stroke="#080114"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M11.875 2.375V7.75H16"
+                  stroke="#080114"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
 
-              <button
-                (click)="onResubmit(submission)"
-                class="flex items-center justify-center gap-2 px-3 py-2 h-9 rounded-lg bg-primary-600 hover:bg-primary-700 transition-colors text-sm whitespace-nowrap"
+            <button
+              (click)="onResubmit(submission)"
+              class="flex items-center justify-center gap-2 w-[144px] h-[33px] px-2.5 py-1.5 rounded-lg bg-[#4A3F99] hover:bg-[#3d3280] transition-colors"
+            >
+              <span
+                class="text-white text-sm font-medium font-['Poppins'] capitalize"
               >
-                <span class="text-white font-medium font-Poppins capitalize">
-                  Resubmit
-                </span>
-                <svg
-                  class="w-4 h-4 flex-shrink-0"
-                  style="width: 16px; height: 16px"
-                  viewBox="0 0 19 19"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M3.5 11V15.5H8M15.5 8V3.5H11"
-                    stroke="white"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M3.5 7C3.9 5 5.6 3.5 7.5 3.5C10.2614 3.5 12.5 5.73858 12.5 8.5C12.5 11.2614 10.2614 13.5 7.5 13.5C5.85 13.5 4.38 12.65 3.5 11.25"
-                    stroke="white"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </button>
-            </div>
+                Resubmit
+              </span>
+              <svg
+                class="w-[19px] h-[19px]"
+                viewBox="0 0 19 19"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M3.5 11V15.5H8M15.5 8V3.5H11"
+                  stroke="white"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M3.5 7C3.9 5 5.6 3.5 7.5 3.5C10.2614 3.5 12.5 5.73858 12.5 8.5C12.5 11.2614 10.2614 13.5 7.5 13.5C5.85 13.5 4.38 12.65 3.5 11.25"
+                  stroke="white"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
           </div>
         </div>
       </div>
@@ -421,7 +430,8 @@
     [isOpen]="showHistoryModal"
     [submission]="selectedSubmission"
     (close)="showHistoryModal = false"
-  ></app-history-modal>
+  >
+  </app-history-modal>
 
   <!-- File Upload Modal -->
   <app-file-upload-modal
@@ -435,5 +445,6 @@
     *ngIf="showManualModal"
     [submission]="selectedSubmission"
     (close)="closeManualModal()"
-  ></app-template-manual-modal>
+  >
+  </app-template-manual-modal>
 </div>
