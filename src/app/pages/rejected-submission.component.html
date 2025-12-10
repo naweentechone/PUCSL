@@ -149,7 +149,7 @@
     <div class="max-w-full">
       <!-- Card Container: Horizontal Layout -->
       <div
-        class="bg-white rounded-lg shadow-custom p-4 sm:p-5 md:p-6 border-l-4 border-teal-500 flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-6"
+        class="bg-white rounded-lg shadow-custom p-4 sm:p-5 border-l-4 border-teal-500 flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-4 overflow-x-auto"
       >
         <!-- Left Section: Title, Subtitle, Tags -->
         <div class="flex flex-col gap-2 flex-shrink-0">
@@ -195,14 +195,14 @@
         </div>
 
         <!-- Right Section: Action Buttons -->
-        <div class="flex flex-wrap gap-2 md:gap-3 flex-shrink-0">
+        <div class="flex gap-1.5 md:gap-2 flex-shrink-0 whitespace-nowrap">
           <!-- View Button -->
           <button
             (click)="onView()"
-            class="flex items-center justify-center gap-2 px-2.5 py-2 h-8 sm:h-9 rounded-lg bg-white border border-[#E5E7EB] hover:bg-gray-50 hover:border-gray-300 transition-colors"
+            class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 h-8 rounded-lg bg-white border border-[#E5E7EB] hover:bg-gray-50 hover:border-gray-300 transition-colors flex-shrink-0"
           >
             <span
-              class="text-[#0B0B0B] text-xs sm:text-sm font-normal font-['Poppins'] capitalize whitespace-nowrap"
+              class="text-[#0B0B0B] text-xs font-normal font-['Poppins'] capitalize whitespace-nowrap hidden sm:inline"
             >
               View
             </span>
@@ -232,10 +232,10 @@
           <!-- History Button -->
           <button
             (click)="onHistory()"
-            class="flex items-center justify-center gap-2 px-2.5 py-2 h-8 sm:h-9 rounded-lg bg-white border border-[#E5E7EB] hover:bg-gray-50 hover:border-gray-300 transition-colors"
+            class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 h-8 rounded-lg bg-white border border-[#E5E7EB] hover:bg-gray-50 hover:border-gray-300 transition-colors flex-shrink-0"
           >
             <span
-              class="text-[#0B0B0B] text-xs sm:text-sm font-normal font-['Poppins'] capitalize whitespace-nowrap"
+              class="text-[#0B0B0B] text-xs font-normal font-['Poppins'] capitalize whitespace-nowrap hidden sm:inline"
             >
               History
             </span>
@@ -265,10 +265,10 @@
           <!-- Download Button -->
           <button
             (click)="onDownload()"
-            class="flex items-center justify-center gap-2 px-2.5 py-2 h-8 sm:h-9 rounded-lg bg-white border border-[#E5E7EB] hover:bg-gray-50 hover:border-gray-300 transition-colors"
+            class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 h-8 rounded-lg bg-white border border-[#E5E7EB] hover:bg-gray-50 hover:border-gray-300 transition-colors flex-shrink-0"
           >
             <span
-              class="text-[#0B0B0B] text-xs sm:text-sm font-normal font-['Poppins'] capitalize whitespace-nowrap"
+              class="text-[#0B0B0B] text-xs font-normal font-['Poppins'] capitalize whitespace-nowrap hidden sm:inline"
             >
               Download
             </span>
@@ -305,10 +305,10 @@
           <!-- Manual Button -->
           <button
             (click)="onManual()"
-            class="flex items-center justify-center gap-2 px-2.5 py-2 h-8 sm:h-9 rounded-lg bg-white border border-[#E5E7EB] hover:bg-gray-50 hover:border-gray-300 transition-colors"
+            class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 h-8 rounded-lg bg-white border border-[#E5E7EB] hover:bg-gray-50 hover:border-gray-300 transition-colors flex-shrink-0"
           >
             <span
-              class="text-[#0B0B0B] text-xs sm:text-sm font-normal font-['Poppins'] capitalize whitespace-nowrap"
+              class="text-[#0B0B0B] text-xs font-normal font-['Poppins'] capitalize whitespace-nowrap hidden sm:inline"
             >
               Manual
             </span>
@@ -338,10 +338,10 @@
           <!-- Resubmit Button -->
           <button
             (click)="onResubmit()"
-            class="flex items-center justify-center gap-2 px-2.5 py-2 h-8 sm:h-9 rounded-lg bg-primary-600 hover:bg-primary-700 transition-colors"
+            class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 h-8 rounded-lg bg-primary-600 hover:bg-primary-700 transition-colors flex-shrink-0"
           >
             <span
-              class="text-white text-xs sm:text-sm font-medium font-['Poppins'] capitalize whitespace-nowrap"
+              class="text-white text-xs font-medium font-['Poppins'] capitalize whitespace-nowrap hidden sm:inline"
             >
               Resubmit
             </span>
