@@ -28,42 +28,99 @@ export class RejectedSubmissionComponent {
   showFileUploadModal = false;
   selectedSubmission: any = null;
 
-  submission = {
-    id: "NM_202406",
-    title: "Net Metering June 2024 | Version 2.1",
-    subId: "SUB-EE-2464193",
-    submittedDate: "2024 - 07 -05  3:25 PM",
-    rejectedDate: "2024 - 07 -05  3:25 PM",
-    tags: [
-      { label: "Energy", color: "#F35353" },
-      { label: "Operational", color: "#128ECE" },
-      { label: "Electricity", color: "#12CEB0" },
-    ],
-  };
+  rejectedSubmissions = [
+    {
+      id: "NM_202406",
+      title: "Net Metering June 2024 | Version 2.1",
+      subId: "SUB-EE-2464193",
+      submittedDate: "2024 - 07 -05  3:25 PM",
+      rejectedDate: "2024 - 07 -05  3:25 PM",
+      tags: [
+        { label: "Energy", color: "#F35353" },
+        { label: "Operational", color: "#128ECE" },
+        { label: "Electricity", color: "#12CEB0" },
+      ],
+      fileSize: "1.2 MB",
+      pages: "24 Pages",
+      updated: "August 2025",
+      version: "Version 2.1",
+    },
+    {
+      id: "NM_202406",
+      title: "Net Metering June 2024 | Version 2.1",
+      subId: "SUB-EE-2464193",
+      submittedDate: "2024 - 07 -05  3:25 PM",
+      rejectedDate: "2024 - 07 -05  3:25 PM",
+      tags: [
+        { label: "Energy", color: "#F35353" },
+        { label: "Operational", color: "#128ECE" },
+        { label: "Electricity", color: "#12CEB0" },
+      ],
+      fileSize: "1.2 MB",
+      pages: "24 Pages",
+      updated: "August 2025",
+      version: "Version 2.1",
+    },
+    {
+      id: "NM_202406",
+      title: "Net Metering June 2024 | Version 2.1",
+      subId: "SUB-EE-2464193",
+      submittedDate: "2024 - 07 -05  3:25 PM",
+      rejectedDate: "2024 - 07 -05  3:25 PM",
+      tags: [
+        { label: "Energy", color: "#F35353" },
+        { label: "Operational", color: "#128ECE" },
+        { label: "Electricity", color: "#12CEB0" },
+      ],
+      fileSize: "1.2 MB",
+      pages: "24 Pages",
+      updated: "August 2025",
+      version: "Version 2.1",
+    },
+    {
+      id: "NM_202406",
+      title: "Net Metering June 2024 | Version 2.1",
+      subId: "SUB-EE-2464193",
+      submittedDate: "2024 - 07 -05  3:25 PM",
+      rejectedDate: "2024 - 07 -05  3:25 PM",
+      tags: [
+        { label: "Energy", color: "#F35353" },
+        { label: "Operational", color: "#128ECE" },
+        { label: "Electricity", color: "#12CEB0" },
+      ],
+      fileSize: "1.2 MB",
+      pages: "24 Pages",
+      updated: "August 2025",
+      version: "Version 2.1",
+    },
+  ];
 
-  onView() {
-    this.selectedSubmission = this.submission;
+  onView(submission: any) {
+    this.selectedSubmission = submission;
     this.showRejectionModal = true;
   }
 
-  onHistory() {
-    this.selectedSubmission = this.submission;
+  onHistory(submission: any) {
+    this.selectedSubmission = submission;
     this.showHistoryModal = true;
   }
 
-  onDownload() {
-    console.log("Download submission:", this.submission);
+  onDownload(submission: any) {
+    console.log("Download submission:", submission);
   }
 
-  onManual() {
-    console.log("View manual:", this.submission);
-    this.selectedSubmission = this.submission;
-    this.showManualModal = true;
+  onManual(submission: any) {
+    console.log("View manual:", submission);
   }
 
-  onResubmit() {
-    this.selectedSubmission = this.submission;
+  onResubmit(submission: any) {
+    this.selectedSubmission = submission;
     this.showFileUploadModal = true;
+  }
+
+  openManualModal(submission: any) {
+    this.selectedSubmission = submission;
+    this.showManualModal = true;
   }
 
   closeManualModal() {
